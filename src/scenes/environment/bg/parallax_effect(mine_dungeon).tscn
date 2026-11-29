@@ -9,11 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://cn13o8485m74o" path="res://assets/sprites/background/3Layer.2.png" id="6_f6p5b"]
 [ext_resource type="Texture2D" uid="uid://bg6irbvghy0ow" path="res://assets/sprites/background/3Layer.3.png" id="7_4bluk"]
 [ext_resource type="Texture2D" uid="uid://cl30gr16i2hyf" path="res://assets/sprites/background/4Layer.1.png" id="8_cmsmy"]
+[ext_resource type="Texture2D" uid="uid://dyxtq4fmukj0d" path="res://assets/sprites/background/Fog+Light.png" id="9_g55f3"]
 [ext_resource type="Texture2D" uid="uid://c70lnr86p405r" path="res://assets/sprites/background/4Layer.2.png" id="9_olb7a"]
 [ext_resource type="Texture2D" uid="uid://dyo6v11pvufxw" path="res://assets/sprites/background/Dust1.png" id="9_xpivu"]
 [ext_resource type="Texture2D" uid="uid://bni1cxjxsx6y6" path="res://assets/sprites/background/Dust2.png" id="10_g55f3"]
 [ext_resource type="Texture2D" uid="uid://b2hklhhoktk8v" path="res://assets/sprites/background/4Layer.3.png" id="10_wlwje"]
-[ext_resource type="Texture2D" uid="uid://b681wqk2jyabw" path="res://assets/sprites/background/LightRey.png" id="11_olb7a"]
 [ext_resource type="Texture2D" uid="uid://b7c77fmrtt7rg" path="res://assets/sprites/background/Dust3.png" id="11_poq5f"]
 [ext_resource type="Texture2D" uid="uid://su8ppkiw03b2" path="res://assets/sprites/background/Dust4.png" id="12_ghn7d"]
 
@@ -101,7 +101,7 @@ follow_viewport = false
 [node name="Sprite2D1" type="Sprite2D" parent="LightRays" unique_id=2040474885]
 position = Vector2(640, 360)
 scale = Vector2(1.8740847, 1.8749999)
-texture = ExtResource("11_olb7a")
+texture = ExtResource("9_g55f3")
 
 [node name="Dust" type="Parallax2D" parent="." unique_id=1952035303]
 scroll_scale = Vector2(0.4, 0)

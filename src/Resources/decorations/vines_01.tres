@@ -34,4 +34,5 @@ max_segments = 32
 early_stop_chance = 0.25
 spawn_chance = 0.6
 light_texture = SubResource("GradientTexture2D_vn5pi")
+light_energy = 8.0
 metadata/_custom_type_script = "uid://dhq0t5bd8jhc0"

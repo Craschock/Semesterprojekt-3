@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_3dhqm")
 texture = ExtResource("2_3dhqm")
-spawn_chance = 0.009
+spawn_chance = 0.1
 is_light_source = true
 light_color = Color(0.7921569, 0.28627452, 0.80784315, 1)
 light_energy = 0.7
