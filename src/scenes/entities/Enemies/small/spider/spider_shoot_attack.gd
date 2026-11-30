@@ -18,6 +18,11 @@ var enemy: BaseEnemy
 @export var shoot_frame: int = 5
 ## Offset added to player position so spider aims at the player's body instead of feet
 @export var aim_offset: Vector2 = Vector2(0.0, -10.0)
+## Sound for izzy
+@export var sfx_enemy_attack_windup: AudioStreamPlayer2D
+## Sound for izzy
+@export var sfx_enemy_attack: AudioStreamPlayer2D
+
 
 var has_shot: bool = false
 
@@ -72,5 +77,9 @@ func _fire_projectile() -> void:
 	
 	proj.global_position = spawn_pos
 	proj.direction = spawn_pos.direction_to(target_pos)
+	
+	# sound
+	if sfx_enemy_attack:
+		sfx_enemy_attack.play()
 	
 	get_tree().current_scene.add_child(proj)

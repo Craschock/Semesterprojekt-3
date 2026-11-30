@@ -4,12 +4,13 @@ class_name PlayerJump
 var player: PlayerMovement
 var is_landing: bool = false
 
-
 func _ready() -> void:
 	player = owner
 
 func enter() -> void:
 	is_landing = false
+	
+	player.squash_stretch_component.play_jump()
 	
 	# Calculate how close charge is to max time (0.0 to 1.0)
 	var charge_ratio = clamp(player.current_jump_charge / player.time_to_max_charge, 0.0, 1.0)
@@ -69,6 +70,7 @@ func physics_update(delta: float) -> void:
 	# Trigger landing if velocity.y >= 0 and touched the floor
 	if player.is_on_floor() and player.velocity.y >= 0:
 		is_landing = true
+		player.squash_stretch_component.play_land()
 		player.velocity.x = 0
 		sprite.play("jump_landing")
 	

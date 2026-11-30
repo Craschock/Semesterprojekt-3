@@ -20,25 +20,18 @@ func enter() -> void:
 	boss.get_node("AnimatedSprite2D").play("U_attack_scratch")
 	
 	if attack_component:
-		attack_component.clear_hit_list()
-		_set_hitbox_disabled(true)
+		attack_component.set_active(false)
 
 func exit() -> void:
 	if attack_component:
-		_set_hitbox_disabled(true)
+		attack_component.set_active(false)
 
 func physics_update(_delta: float) -> void:
 	var sprite = boss.get_node("AnimatedSprite2D")
 	if not has_attacked and sprite.frame >= 6:
 		has_attacked = true
 		if attack_component:
-			_set_hitbox_disabled(false)
+			attack_component.set_active(true)
 	
 	if not sprite.is_playing():
 		transitioned.emit(self, "moleidle")
-
-func _set_hitbox_disabled(is_disabled: bool) -> void:
-	if attack_component:
-		for child in attack_component.get_children():
-			if child is CollisionShape2D or child is CollisionPolygon2D:
-				child.set_deferred("disabled", is_disabled)

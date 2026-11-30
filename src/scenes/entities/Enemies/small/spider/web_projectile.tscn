@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cokq8yq5oklbo"]
 
-[ext_resource type="Texture2D" uid="uid://dtmcue54v6te1" path="res://assets/sprites/UI/Main Menu/IconSettings.png" id="1_3jlfy"]
+[ext_resource type="Texture2D" uid="uid://dtmcue54v6te1" path="res://src/scenes/menus/final menus/menus/IconSettings.png" id="1_3jlfy"]
 [ext_resource type="Script" uid="uid://cr4su80or0cny" path="res://src/scenes/entities/Enemies/small/spider/web_projectile.gd" id="1_pdngh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pdngh"]

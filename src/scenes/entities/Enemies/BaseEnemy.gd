@@ -48,13 +48,6 @@ var apply_gravity: bool = true
 var stored_velocity: Vector2 = Vector2.ZERO
 var attack_cooldown_timer: float = 0.0
 
-## Backwards-compatibility property so existing states checking `enemy.is_flying_entity` still work!
-var is_flying_entity: bool:
-	get:
-		return movement_type == MovementType.FLYING
-	set(value):
-		movement_type = MovementType.FLYING if value else MovementType.GROUND
-
 func _ready() -> void:
 	health_component.health_depleted.connect(die)
 	health_component.health_changed.connect(_on_health_changed)

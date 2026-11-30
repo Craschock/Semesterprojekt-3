@@ -21,9 +21,6 @@ func _ready() -> void:
 	
 	health_component.health_depleted.connect(die)
 	health_component.health_changed.connect(_on_health_changed)
-	
-	var apply_gravity = false
-	
 	floor_snap_length = step_height
 
 func _physics_process(delta: float) -> void:

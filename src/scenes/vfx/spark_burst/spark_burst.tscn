@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b7g0j4b7i6cwu"]
+
+[ext_resource type="Script" uid="uid://byqx5lv5o6r02" path="res://src/scenes/vfx/spark_burst/SparkBurst.gd" id="1_j2vvh"]
+
+[sub_resource type="Curve" id="Curve_j2vvh"]
+_data = [Vector2(0.002083335, 0.99999994), 0.0, -3.2487307, 0, 0, Vector2(0.9916668, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="SparkBurst" type="CPUParticles2D" unique_id=1234754023]
+emitting = false
+amount = 16
+lifetime = 0.25
+one_shot = true
+explosiveness = 0.92
+spread = 180.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 45.0
+initial_velocity_max = 110.0
+damping_min = 80.0
+damping_max = 120.0
+scale_amount_min = 1.5
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_j2vvh")
+script = ExtResource("1_j2vvh")

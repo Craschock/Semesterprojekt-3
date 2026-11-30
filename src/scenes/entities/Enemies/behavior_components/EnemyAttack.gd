@@ -16,27 +16,21 @@ var enemy: BaseEnemy
 @export var attack_duration: float = 0.5
 ## If true, automatically enables hitbox on enter() and disables on exit(). If AnimationPlayer: keyframe set false
 @export var auto_toggle_hitbox: bool = true
-## Optional sound effect to play when attack starts
-@export var attack_sfx: AudioStreamPlayer2D
+## Sound SFX for Izzy
+@export var sfx_enemy_attack: AudioStreamPlayer2D
 
 var timer: float = 0.0
 var using_anim_player: bool = false
 
 func _ready() -> void:
 	enemy = owner
-	
-	# Fallback for izzy stuff: finding sfx_enemy_attack on root or self if not linked in Inspector
-	if not attack_sfx:
-		attack_sfx = get_node_or_null("sfx_enemy_attack")
-	if not attack_sfx and enemy:
-		attack_sfx = enemy.get_node_or_null("sfx_enemy_attack")
 
 func enter() -> void:
 	enemy.velocity.x = 0.0
 	timer = attack_duration
 	
-	if attack_sfx:
-		attack_sfx.play()
+	if sfx_enemy_attack:
+		sfx_enemy_attack.play()
 		
 	if auto_toggle_hitbox and attack_component:
 		attack_component.set_active(true)

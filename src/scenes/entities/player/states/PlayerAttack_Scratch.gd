@@ -3,7 +3,7 @@ class_name PlayerAttack_Scratch
 
 var player: PlayerMovement
 #Izzy here: made player_attack a variable
-@onready var sfx_player_attack: AudioStreamPlayer2D = $"../../sfx_player_attack"
+@export var sfx_player_attack: AudioStreamPlayer2D
 
 func _ready() -> void:
 	player = owner
@@ -13,7 +13,8 @@ func enter() -> void:
 		player.freeze()
 	
 	#Izzy here: plays sound before animation plays, for timing
-	sfx_player_attack.play()
+	if sfx_player_attack:
+		sfx_player_attack.play()
 	
 	# Play animations
 	if player.unlocked_digging:
@@ -26,6 +27,8 @@ func enter() -> void:
 func exit() -> void:
 	if player.is_frozen:
 		player.unfreeze()
+	
+
 
 func physics_update(_delta: float) -> void:
 	# Wait for AnimationPlayer

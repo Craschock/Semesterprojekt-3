@@ -25,16 +25,7 @@ func physics_update(delta: float) -> void:
 		timer = patrol_duration
 		
 	# Flip sprite
-	if flip_sprite:
-		if direction > 0:
-			enemy.get_node("AnimatedSprite2D").flip_h = true
-		else:
-			enemy.get_node("AnimatedSprite2D").flip_h = false
-	else:     # If sprite was drawn mirrored
-		if direction < 0:
-			enemy.get_node("AnimatedSprite2D").flip_h = true
-		else:
-			enemy.get_node("AnimatedSprite2D").flip_h = false
+	enemy.update_facing(direction)
 	
 	# Apply movement
 	enemy.velocity.x = direction * speed

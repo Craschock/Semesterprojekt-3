@@ -4,6 +4,7 @@ class_name PlayerMovement
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var inventory_component: InventoryComponent = $InventoryComponent
 @onready var state_machine: StateMachine = $StateMachine
+@onready var squash_stretch_component = $SquashStretchComponent
 
 # Movement 
 @export_category("Movement")
@@ -102,8 +103,6 @@ func _ready() -> void:
 	floor_snap_length = step_height
 
 func _physics_process(delta: float) -> void:
-	var cam := get_viewport().get_camera_2d()
-	
 	# Input Buffer
 	if is_input_allowed:
 		handle_input()
@@ -140,19 +139,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	for i in range(ITEM_HOTKEY_OFFSET, 4):
 		if event.is_action_pressed("slot_" + str(i)):
 			inventory_component.toggle_slot(i - ITEM_HOTKEY_OFFSET)
-
-	#DEBUG scroll to zoom
-	if event is InputEventMouseButton and event.is_pressed():
-		var cam := get_viewport().get_camera_2d()
-		if cam:
-			var zoom_step := Vector2(0.1, 0.1)
-			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-				cam.zoom += zoom_step
-			elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-				cam.zoom -= zoom_step
-			
-			#limit zoom
-			cam.zoom = cam.zoom.clamp(Vector2(0.2, 0.2), Vector2(5.0, 5.0))
 
 
 

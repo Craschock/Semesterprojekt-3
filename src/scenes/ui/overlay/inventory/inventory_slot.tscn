@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b2orebf2o02ra"]
 
-[ext_resource type="Texture2D" uid="uid://btf3uc18a1jlg" path="res://assets/sprites/UI/Inventory/Item_Slot.png" id="1_gnkry"]
+[ext_resource type="Texture2D" uid="uid://btf3uc18a1jlg" path="res://src/scenes/ui/huds/player_ui/Item_Slot.png" id="1_gnkry"]
 [ext_resource type="FontFile" uid="uid://ww3qpbbtk4gc" path="res://assets/fonts/PixelOperator8.ttf" id="1_ptrjb"]
 [ext_resource type="Script" uid="uid://dsdh7fql6k31m" path="res://src/scenes/ui/overlay/inventory/InventorySlot.gd" id="1_q14r6"]
-[ext_resource type="Texture2D" uid="uid://dd8um66ssmwsa" path="res://assets/sprites/UI/Inventory/Item_Slot_Highlighted.png" id="3_qhnub"]
+[ext_resource type="Texture2D" uid="uid://dd8um66ssmwsa" path="res://src/scenes/ui/huds/player_ui/Item_Slot_Highlighted.png" id="3_qhnub"]
 
 [node name="InventorySlot" type="TextureRect" unique_id=1776112454]
 custom_minimum_size = Vector2(69.12, 99.36)

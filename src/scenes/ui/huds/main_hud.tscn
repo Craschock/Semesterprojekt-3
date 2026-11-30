@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://brdxqe0qskvib"]
 
 [ext_resource type="Script" uid="uid://ci4mudtmdcom7" path="res://src/scenes/ui/huds/MainHUD.gd" id="1_mtgyu"]
-[ext_resource type="PackedScene" uid="uid://dc4ht6n2otjoy" path="res://src/scenes/ui/huds/debug_ui.tscn" id="2_7o5lx"]
-[ext_resource type="PackedScene" uid="uid://dr5dccykwm2qn" path="res://src/scenes/ui/huds/player_ui.tscn" id="3_xgegl"]
-[ext_resource type="Texture2D" uid="uid://cjrf165tcsatp" path="res://assets/sprites/UI/Scroll_Background.png" id="4_4r5g8"]
-[ext_resource type="PackedScene" uid="uid://oov8cl7dmvh6" path="res://src/scenes/ui/huds/pause_ui.tscn" id="4_qa6xb"]
-[ext_resource type="FontFile" uid="uid://cy1y6m1xhhhvd" path="res://assets/fonts/Cinzel-VariableFont_wght.ttf" id="5_27c7d"]
-[ext_resource type="PackedScene" uid="uid://dhpwnovigggbs" path="res://src/scenes/ui/huds/settings_ui.tscn" id="5_ihrdj"]
+[ext_resource type="PackedScene" uid="uid://dc4ht6n2otjoy" path="res://src/scenes/ui/huds/debug_ui/debug_ui.tscn" id="2_7o5lx"]
+[ext_resource type="PackedScene" uid="uid://dr5dccykwm2qn" path="res://src/scenes/ui/huds/player_ui/player_ui.tscn" id="3_xgegl"]
+[ext_resource type="Texture2D" uid="uid://cjrf165tcsatp" path="res://src/scenes/ui/huds/Scroll_Background.png" id="4_4r5g8"]
+[ext_resource type="PackedScene" uid="uid://oov8cl7dmvh6" path="res://src/scenes/ui/huds/pause_ui/pause_ui.tscn" id="4_qa6xb"]
+[ext_resource type="PackedScene" uid="uid://dhpwnovigggbs" path="res://src/scenes/ui/huds/settings_ui/settings_ui.tscn" id="5_ihrdj"]
 [ext_resource type="Theme" uid="uid://b0parcs1lvieo" path="res://assets/themes/UIPauseTheme.tres" id="7_cpxqm"]
-[ext_resource type="Texture2D" uid="uid://dtnjexkxoldqb" path="res://assets/sprites/UI/Buttons/Button_brown.png" id="9_ihrdj"]
+[ext_resource type="FontFile" uid="uid://bxicnx5dn3jda" path="res://assets/fonts/PixelFont.ttf" id="7_e8mkp"]
+[ext_resource type="Texture2D" uid="uid://dtnjexkxoldqb" path="res://src/scenes/ui/huds/Button_brown.png" id="9_ihrdj"]
 [ext_resource type="Script" uid="uid://cym8lr17kgrer" path="res://src/scenes/ui/buttons/button_effects_module.gd" id="10_e8mkp"]
 
 [node name="MainHUD" type="CanvasLayer" unique_id=1196255063]
@@ -63,7 +63,7 @@ anchor_right = 0.653
 anchor_bottom = 0.317
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("5_27c7d")
+theme_override_fonts/font = ExtResource("7_e8mkp")
 theme_override_font_sizes/font_size = 32
 text = "TEST TEST TEST"
 horizontal_alignment = 1
@@ -86,7 +86,7 @@ custom_minimum_size = Vector2(365, 338.4)
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("5_27c7d")
+theme_override_fonts/font = ExtResource("7_e8mkp")
 theme_override_font_sizes/font_size = 16
 text = "TEST TEST TEST TEST TEST TEST"
 horizontal_alignment = 1

@@ -2,7 +2,6 @@ extends State
 class_name EnemyStunned
 
 # TODO: small effect above head too? maybe replace with shader
-# tint not working atm TODO: fix
 const STUN_FRICTION: float = 800.0
 const STUN_TINT_COLOR: Color = Color(1.0, 0.85, 0.35, 1.0)
 const NORMAL_TINT_COLOR: Color = Color(1.0, 1.0, 1.0, 1.0)
@@ -12,8 +11,8 @@ const SHAKE_AMPLITUDE: float = 1.5
 var enemy: BaseEnemy
 
 @export_category("State Configuration")
-## Animation played while stunned ("hit"? or "idle". "hit" has red tint.)
-@export var animation_name: String = "hit"
+## Animation played while stunned
+@export var animation_name: String = "idle"
 ## State to transition to after stun finishes
 @export var next_state: State
 

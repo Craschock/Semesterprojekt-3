@@ -37,11 +37,10 @@ func spawn_player_and_parallax() -> void:
 				world_generator.player = spawned_player
 			
 			await get_tree().process_frame 
-			var camera = spawned_player.get_node_or_null("Camera2D")
 			
-			if camera:
-				camera.reset_smoothing()
-				camera.force_update_scroll()
+			if EffectManager.active_camera:
+				EffectManager.active_camera.snap_to_target(spawned_player.global_position)
+			
 		else:
 			push_warning("GameManager: No Player scene assigned")
 		

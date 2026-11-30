@@ -3,8 +3,7 @@ class_name PlayerRun
 
 var player: PlayerMovement
 #Izzy here:made player_run a variable
-@onready var sfx_player_run: AudioStreamPlayer2D = $"../../sfx_player_run"	
-
+@export var sfx_player_run: AudioStreamPlayer2D
 
 func _ready() -> void:
 	player = owner
@@ -15,8 +14,11 @@ func enter() -> void:
 		player.get_node("AnimatedSprite2D").play("run_claw")
 	else:
 		player.get_node("AnimatedSprite2D").play("run")
-	#Izzy here: plays run sound as soon as running starts. Problem: Doesn't stop anymore, I am aware
-	sfx_player_run.play()
+	
+	# Izzy ich habe es gefixt (siehe zeile 67 bis 69)
+	# sound
+	if sfx_player_run:
+		sfx_player_run.play()
 
 func physics_update(delta: float) -> void:
 	
@@ -33,24 +35,18 @@ func physics_update(delta: float) -> void:
 	if direction != 0:
 		player.velocity.x = move_toward(player.velocity.x, direction * player.speed, player.acceleration * delta)
 	else:
-		#Izzy here: as animation changes, sound stops
-		sfx_player_run.stop()
 		transitioned.emit(self, "idle")
 	
 	
 	# Other Transitions
 	if player.jump_input_buffer_timer > 0.0 and player.can_jump():
 		player.jump_input_buffer_timer = 0.0
-		#Izzy here: The running sound stops playing when the player jumps (temporary solution)
-		sfx_player_run.stop()
 		transitioned.emit(self, "jumpcharge")
 		
 		return
 	
 	if player.action_input_buffer_timer > 0.0:
 		player.action_input_buffer_timer = 0.0
-		#Izzy here: The running sound stops playing when the player attacks (temporary solution)
-		sfx_player_run.stop()
 		transitioned.emit(self, "action")
 	
 	
@@ -69,3 +65,7 @@ func physics_update(delta: float) -> void:
 			player.dig_input_buffer_timer = 0.0
 			# For izzy in the future: kannst ja einen "not possible" sound abspielen
 		
+
+func exit() -> void:
+	if sfx_player_run:
+		sfx_player_run.stop()

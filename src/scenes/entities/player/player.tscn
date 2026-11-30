@@ -6,13 +6,16 @@
 [ext_resource type="Script" uid="uid://dik0xieka724p" path="res://src/scenes/entities/player/PlayerInteractor.gd" id="4_7cutu"]
 [ext_resource type="PackedScene" uid="uid://cb14ws6lv4t4k" path="res://src/scenes/components/inventory_component.tscn" id="4_sgjri"]
 [ext_resource type="PackedScene" uid="uid://dhirfpuogr2q8" path="res://src/scenes/components/state_machine.tscn" id="5_8ghov"]
+[ext_resource type="Script" uid="uid://cusb6an44ijlx" path="res://src/scenes/components/SquashStretchComponent.gd" id="6_hnug5"]
 [ext_resource type="Script" uid="uid://60iiuqamlxgb" path="res://src/scenes/entities/player/states/PlayerIdle.gd" id="6_lopw5"]
 [ext_resource type="Texture2D" uid="uid://762qnrnnxvue" path="res://assets/sprites/entities/player/player_scratch.png" id="6_yd64i"]
 [ext_resource type="Texture2D" uid="uid://b6bgyle76ldcg" path="res://assets/sprites/entities/player/player_block.png" id="7_0aevd"]
 [ext_resource type="Script" uid="uid://dc5jhqq4snryw" path="res://src/scenes/entities/player/states/PlayerRun.gd" id="7_20qlv"]
 [ext_resource type="Texture2D" uid="uid://d2e1p74o4sve5" path="res://assets/sprites/entities/player/player_attack_claw_vers2.png" id="7_bslca"]
+[ext_resource type="Script" uid="uid://c5nu0owjxtwwq" path="res://src/scenes/components/HitFlashComponent.gd" id="7_dypvt"]
 [ext_resource type="Texture2D" uid="uid://dncmini3bbgab" path="res://assets/sprites/entities/player/player_death.png" id="7_sdsf3"]
 [ext_resource type="Script" uid="uid://t7evwvg3k14a" path="res://src/scenes/entities/player/states/PlayerJump.gd" id="8_20qlv"]
+[ext_resource type="Shader" uid="uid://bgmkon5of4dvw" path="res://src/scenes/shaders/hit_flash.gdshader" id="8_107rm"]
 [ext_resource type="Texture2D" uid="uid://bfrn7wa54a8ib" path="res://assets/sprites/entities/player/player_idle1.png" id="8_csrv5"]
 [ext_resource type="Texture2D" uid="uid://djeuc63irac3v" path="res://assets/sprites/entities/player/player_hit.png" id="8_sdsf3"]
 [ext_resource type="Script" uid="uid://bu4j21y8vkx0a" path="res://src/scenes/entities/player/states/PlayerAttack_Scratch.gd" id="9_084ju"]
@@ -1127,6 +1130,18 @@ shape = SubResource("CircleShape2D_sgjri")
 
 [node name="InventoryComponent" parent="." unique_id=969716048 instance=ExtResource("4_sgjri")]
 
+[node name="SquashStretchComponent" type="Node" parent="." unique_id=211990689 node_paths=PackedStringArray("target_sprite")]
+script = ExtResource("6_hnug5")
+target_sprite = NodePath("../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://cusb6an44ijlx"
+
+[node name="HitFlashComponent" type="Node" parent="." unique_id=464118201 node_paths=PackedStringArray("target_sprite", "hitbox_component")]
+script = ExtResource("7_dypvt")
+target_sprite = NodePath("../AnimatedSprite2D")
+hitbox_component = NodePath("../HitboxComponent")
+flash_shader = ExtResource("8_107rm")
+metadata/_custom_type_script = "uid://c5nu0owjxtwwq"
+
 [node name="Body" type="CollisionShape2D" parent="." unique_id=1785599104]
 position = Vector2(2, -8.5)
 shape = SubResource("CapsuleShape2D_jasd0")
@@ -1143,8 +1158,9 @@ initial_state = NodePath("Idle")
 [node name="Idle" type="Node" parent="StateMachine" unique_id=1967148122]
 script = ExtResource("6_lopw5")
 
-[node name="Run" type="Node" parent="StateMachine" unique_id=2014207401]
+[node name="Run" type="Node" parent="StateMachine" unique_id=2014207401 node_paths=PackedStringArray("sfx_player_run")]
 script = ExtResource("7_20qlv")
+sfx_player_run = NodePath("../../sfx_player_run")
 
 [node name="JumpCharge" type="Node" parent="StateMachine" unique_id=444927160]
 script = ExtResource("14_ims5k")
@@ -1155,14 +1171,16 @@ script = ExtResource("8_20qlv")
 [node name="Hit" type="Node" parent="StateMachine" unique_id=242835789]
 script = ExtResource("12_kcn1i")
 
-[node name="Death" type="Node" parent="StateMachine" unique_id=301635867]
+[node name="Death" type="Node" parent="StateMachine" unique_id=301635867 node_paths=PackedStringArray("sfx_player_death")]
 script = ExtResource("13_hd8kc")
+sfx_player_death = NodePath("../../sfx_player_death")
 
 [node name="Action" type="Node" parent="StateMachine" unique_id=1836115425]
 script = ExtResource("18_twcrf")
 
-[node name="Attack_Scratch" type="Node" parent="StateMachine" unique_id=622868855]
+[node name="Attack_Scratch" type="Node" parent="StateMachine" unique_id=622868855 node_paths=PackedStringArray("sfx_player_attack")]
 script = ExtResource("9_084ju")
+sfx_player_attack = NodePath("../../sfx_player_attack")
 
 [node name="Block" type="Node" parent="StateMachine" unique_id=998086391]
 script = ExtResource("23_gf154")
@@ -1170,8 +1188,9 @@ script = ExtResource("23_gf154")
 [node name="Pulled" type="Node" parent="StateMachine" unique_id=217701898]
 script = ExtResource("30_aofh7")
 
-[node name="Item_Consume" type="Node" parent="StateMachine" unique_id=1060968053]
+[node name="Item_Consume" type="Node" parent="StateMachine" unique_id=1060968053 node_paths=PackedStringArray("sfx_player_consume")]
 script = ExtResource("19_johpv")
+sfx_player_consume = NodePath("../../sfx_player_consume")
 
 [node name="Item_Attack" type="Node" parent="StateMachine" unique_id=707131879]
 
@@ -1206,11 +1225,6 @@ sprite_frames = SubResource("SpriteFrames_7k7j4")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1395162739]
 libraries/ = SubResource("AnimationLibrary_lrig1")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1042958842]
-offset = Vector2(0, -8)
-zoom = Vector2(3, 3)
-position_smoothing_enabled = true
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1716945193]
 

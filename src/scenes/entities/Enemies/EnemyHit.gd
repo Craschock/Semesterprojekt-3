@@ -18,17 +18,17 @@ func _ready() -> void:
 
 func enter() -> void:
 	# Stop moving when hit
-	enemy.get_node("AnimatedSprite2D").play(animation_name)
+	enemy.sprite.play(animation_name)
 
 func physics_update(delta: float) -> void:
 	# Flying enemy
-	if "is_flying_entity" in enemy and enemy.is_flying_entity:
+	if enemy.movement_type == BaseEnemy.MovementType.FLYING:
 		enemy.velocity = enemy.velocity.move_toward(Vector2.ZERO, friction * delta)
 	# Groundeds enemy
 	else:
 		enemy.velocity.x = move_toward(enemy.velocity.x, 0, friction * delta)
 	
 	# Return Idle when animation finishes
-	if not enemy.get_node("AnimatedSprite2D").is_playing():
+	if not enemy.sprite.is_playing():
 		if next_state:
 			transitioned.emit(self, next_state.name)

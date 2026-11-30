@@ -48,3 +48,4 @@ func _toggle_parry(value: bool) -> void:
 func _on_parry_success(_attack: AttackComponent) -> void:
 	# Refund block cooldown when the parry was successfull.
 	player.block_cooldown_timer = 0.0
+	player.squash_stretch_component.play_pop()

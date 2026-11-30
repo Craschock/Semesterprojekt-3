@@ -7,9 +7,11 @@
 [ext_resource type="Script" uid="uid://b4wfr5jd3n4dn" path="res://src/scenes/entities/Enemies/EnemyHit.gd" id="5_jg6wm"]
 [ext_resource type="Script" uid="uid://b1llifetbvfpl" path="res://src/scenes/entities/Enemies/behavior_components/EnemyIdle.gd" id="6_bv0u3"]
 [ext_resource type="PackedScene" uid="uid://b17p735ram0ly" path="res://src/scenes/components/detection_component.tscn" id="6_cqa0d"]
+[ext_resource type="Shader" uid="uid://bgmkon5of4dvw" path="res://src/scenes/shaders/hit_flash.gdshader" id="6_dgku1"]
 [ext_resource type="Script" uid="uid://2em4t2sf5xtv" path="res://src/scenes/entities/Enemies/behavior_components/EnemyDeath.gd" id="8_3m4sl"]
 [ext_resource type="Script" uid="uid://ckiamh2oybkg3" path="res://src/scenes/components/LootDropComponent.gd" id="8_ke3wq"]
 [ext_resource type="Script" uid="uid://dd5c5w4200gq3" path="res://src/scenes/entities/Enemies/behavior_components/EnemyStunned.gd" id="9_eihu0"]
+[ext_resource type="Script" uid="uid://c5nu0owjxtwwq" path="res://src/scenes/components/HitFlashComponent.gd" id="10_7171g"]
 
 [node name="BaseEnemy" type="CharacterBody2D" unique_id=961012920]
 collision_layer = 4
@@ -26,6 +28,13 @@ metadata/_custom_type_script = "uid://ckiamh2oybkg3"
 collision_layer = 64
 collision_mask = 0
 health_component = NodePath("../HealthComponent")
+
+[node name="HitFlashComponent" type="Node" parent="." unique_id=1362522149 node_paths=PackedStringArray("target_sprite", "hitbox_component")]
+script = ExtResource("10_7171g")
+target_sprite = NodePath("../AnimatedSprite2D")
+hitbox_component = NodePath("../HitboxComponent")
+flash_shader = ExtResource("6_dgku1")
+metadata/_custom_type_script = "uid://c5nu0owjxtwwq"
 
 [node name="Body" type="CollisionShape2D" parent="." unique_id=748019568]
 

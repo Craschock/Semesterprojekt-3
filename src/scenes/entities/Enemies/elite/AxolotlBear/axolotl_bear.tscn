@@ -517,11 +517,11 @@ possible_drops = Array[PackedScene]([ExtResource("2_jic0s")])
 position = Vector2(0, -18.5)
 shape = SubResource("RectangleShape2D_2n81r")
 
-[node name="Body" parent="." index="3" unique_id=748019568]
+[node name="Body" parent="." index="4" unique_id=748019568]
 position = Vector2(0, -16.185223)
 shape = SubResource("RectangleShape2D_5qadu")
 
-[node name="AnimatedSprite2D" parent="." index="4" unique_id=1281959025]
+[node name="AnimatedSprite2D" parent="." index="5" unique_id=1281959025]
 position = Vector2(0, -22)
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_xoqvr")
@@ -535,10 +535,11 @@ next_state = NodePath("../EnemyChase")
 next_state = NodePath("../EnemyWalk")
 chase_state = NodePath("../EnemyChase")
 
-[node name="EnemyWalk" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="2" unique_id=677322252 node_paths=PackedStringArray("next_state", "chase_state")]
+[node name="EnemyWalk" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="2" unique_id=677322252 node_paths=PackedStringArray("next_state", "chase_state", "sfx_enemy_walk")]
 script = ExtResource("6_2n81r")
 next_state = NodePath("../EnemyIdle")
 chase_state = NodePath("../EnemyChase")
+sfx_enemy_walk = NodePath("../../Sound/sfx_enemy_walk")
 metadata/_custom_type_script = "uid://crxt81u8m6s2t"
 
 [node name="EnemyChase" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="3" unique_id=1264418822 node_paths=PackedStringArray("attack_state", "lost_player_state")]
@@ -549,18 +550,19 @@ attack_state = NodePath("../EnemyAttack")
 lost_player_state = NodePath("../EnemyIdle")
 metadata/_custom_type_script = "uid://dsys1lxnete83"
 
-[node name="EnemyAttack" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="4" unique_id=161212339 node_paths=PackedStringArray("next_state", "attack_component")]
+[node name="EnemyAttack" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="4" unique_id=161212339 node_paths=PackedStringArray("next_state", "attack_component", "sfx_enemy_attack")]
 script = ExtResource("8_vplfo")
 animation_name = "attack_bubbles"
 next_state = NodePath("../EnemyChase")
 attack_component = NodePath("../../WeaponPivot/Bubble")
 attack_duration = 2.167
+sfx_enemy_attack = NodePath("../../Sound/sfx_enemy_attack")
 metadata/_custom_type_script = "uid://dpty4j8elextd"
 
 [node name="EnemyStunned" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="6" unique_id=894087829 node_paths=PackedStringArray("next_state")]
 next_state = NodePath("../EnemyChase")
 
-[node name="WeaponPivot" parent="." index="6" unique_id=1288338269]
+[node name="WeaponPivot" parent="." index="7" unique_id=1288338269]
 visible = false
 
 [node name="DetectionComponent" parent="WeaponPivot" index="0" unique_id=120105529]
@@ -581,14 +583,18 @@ position = Vector2(44.5, -25)
 shape = SubResource("RectangleShape2D_jic0s")
 disabled = true
 
-[node name="sfx_enemy_walk" type="AudioStreamPlayer2D" parent="." index="7" unique_id=2118794191]
-position = Vector2(44.499996, -25)
+[node name="Sound" type="Node" parent="." index="8" unique_id=1587550652]
+
+[node name="sfx_enemy_walk" type="AudioStreamPlayer2D" parent="Sound" index="0" unique_id=2118794191]
+position = Vector2(30.243635, -16.990808)
+scale = Vector2(0.6796323, 0.6796323)
 stream = ExtResource("11_ccpkp")
 volume_db = -18.0
 max_distance = 220.0
 
-[node name="sfx_enemy_attack" type="AudioStreamPlayer2D" parent="." index="8" unique_id=971707655]
-position = Vector2(44.499996, -25)
+[node name="sfx_enemy_attack" type="AudioStreamPlayer2D" parent="Sound" index="1" unique_id=971707655]
+position = Vector2(30.243635, -16.990808)
+scale = Vector2(0.6796323, 0.6796323)
 stream = ExtResource("11_ojuji")
 volume_db = -10.0
 max_distance = 500.0

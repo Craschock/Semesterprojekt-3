@@ -1254,15 +1254,6 @@ animations = [{
 "speed": 2.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2wlur"]
-size = Vector2(32, 41)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_2wlur"]
-radius = 21.023796
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_26q5c"]
-size = Vector2(46, 36)
-
 [sub_resource type="Resource" id="Resource_bv8l1"]
 script = ExtResource("30_qg2od")
 speaker = 1
@@ -1393,6 +1384,15 @@ base_font = ExtResource("31_bv8l1")
 variation_transform = Transform2D(1, 0, 0, 1, 0.04, 0)
 spacing_glyph = -1
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2wlur"]
+size = Vector2(32, 41)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2wlur"]
+radius = 21.023796
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26q5c"]
+size = Vector2(46, 36)
+
 [node name="Boss_Mole" unique_id=961012920 instance=ExtResource("1_ysx8m")]
 script = ExtResource("2_kryld")
 wantsToSwitch_Time = 20.0
@@ -1411,17 +1411,17 @@ max_health = 500
 position = Vector2(0, -24)
 shape = SubResource("CircleShape2D_wb7k7")
 
-[node name="Body" parent="." index="3" unique_id=748019568]
+[node name="Body" parent="." index="4" unique_id=748019568]
 position = Vector2(0, -22.5)
 shape = SubResource("RectangleShape2D_wb7k7")
 
-[node name="AnimatedSprite2D" parent="." index="4" unique_id=1281959025]
+[node name="AnimatedSprite2D" parent="." index="5" unique_id=1281959025]
 position = Vector2(0, -21.5)
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_kryld")
 animation = &"death"
 
-[node name="StateMachine" parent="." index="5" unique_id=1551728817 node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" parent="." index="6" unique_id=1551728817 node_paths=PackedStringArray("initial_state")]
 initial_state = NodePath("MoleIdle")
 
 [node name="Hit" parent="StateMachine" index="0" unique_id=1304688525 node_paths=PackedStringArray("next_state")]
@@ -1477,42 +1477,6 @@ metadata/_custom_type_script = "uid://ngfwax1ycwe0"
 [node name="EnemyStunned" parent="StateMachine" index="14" unique_id=894087829 node_paths=PackedStringArray("next_state")]
 next_state = NodePath("../MoleIdle")
 
-[node name="DetectionComponent" parent="WeaponPivot" parent_id_path=PackedInt32Array(1288338269) index="0" unique_id=120105529]
-visible = false
-
-[node name="O_Scratch" parent="WeaponPivot" parent_id_path=PackedInt32Array(1288338269) index="1" unique_id=1829374878 instance=ExtResource("28_2wlur")]
-collision_layer = 128
-collision_mask = 16
-knockback_force = 175.0
-continuous_damage = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponPivot/O_Scratch" index="0" unique_id=1279573238]
-position = Vector2(16, -20.5)
-shape = SubResource("RectangleShape2D_2wlur")
-disabled = true
-
-[node name="O_Roll" parent="WeaponPivot" parent_id_path=PackedInt32Array(1288338269) index="2" unique_id=1576696474 instance=ExtResource("28_2wlur")]
-collision_layer = 128
-collision_mask = 16
-damage = 5
-knockback_force = 50.0
-continuous_damage = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponPivot/O_Roll" index="0" unique_id=1501250256]
-position = Vector2(-5, -22)
-shape = SubResource("CircleShape2D_2wlur")
-disabled = true
-
-[node name="U_Scratch" parent="WeaponPivot" parent_id_path=PackedInt32Array(1288338269) index="3" unique_id=891475834 instance=ExtResource("28_2wlur")]
-collision_layer = 128
-collision_mask = 16
-knockback_force = 150.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponPivot/U_Scratch" index="0" unique_id=1985997931]
-position = Vector2(0, -18)
-shape = SubResource("RectangleShape2D_26q5c")
-disabled = true
-
 [node name="BossArenaTrigger" type="Area2D" parent="." index="7" unique_id=1498616508]
 collision_layer = 0
 collision_mask = 2
@@ -1565,5 +1529,41 @@ volume_db = -7.0
 
 [node name="mine_boss_jump" type="AudioStreamPlayer2D" parent="." index="14" unique_id=2022607520]
 stream = ExtResource("39_sneba")
+
+[node name="DetectionComponent" parent="WeaponPivot" parent_id_path=PackedInt32Array(1288338269) index="0" unique_id=120105529]
+visible = false
+
+[node name="O_Scratch" parent="WeaponPivot" parent_id_path=PackedInt32Array(1288338269) index="1" unique_id=1829374878 instance=ExtResource("28_2wlur")]
+collision_layer = 128
+collision_mask = 16
+knockback_force = 175.0
+continuous_damage = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponPivot/O_Scratch" index="0" unique_id=1279573238]
+position = Vector2(16, -20.5)
+shape = SubResource("RectangleShape2D_2wlur")
+disabled = true
+
+[node name="O_Roll" parent="WeaponPivot" parent_id_path=PackedInt32Array(1288338269) index="2" unique_id=1576696474 instance=ExtResource("28_2wlur")]
+collision_layer = 128
+collision_mask = 16
+damage = 5
+knockback_force = 50.0
+continuous_damage = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponPivot/O_Roll" index="0" unique_id=1501250256]
+position = Vector2(-5, -22)
+shape = SubResource("CircleShape2D_2wlur")
+disabled = true
+
+[node name="U_Scratch" parent="WeaponPivot" parent_id_path=PackedInt32Array(1288338269) index="3" unique_id=891475834 instance=ExtResource("28_2wlur")]
+collision_layer = 128
+collision_mask = 16
+knockback_force = 150.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponPivot/U_Scratch" index="0" unique_id=1985997931]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_26q5c")
+disabled = true
 
 [editable path="HitboxComponent"]

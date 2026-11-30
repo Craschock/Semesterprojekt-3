@@ -4,6 +4,15 @@ class_name HitboxComponent
 signal parry_triggered(attack: AttackComponent)
 signal hit_received(attack: AttackComponent)
 
+const HIT_SPARK_COLOR: Color = Color(0.95, 0.2, 0.2, 1.0)     # Red sparks
+const PARRY_SPARK_COLOR: Color = Color(1.0, 0.92, 0.45, 1.0)  # Yellow sparks
+
+@export_category("Juice Settings")
+@export var hit_stop_duration: float = 0.045
+@export var parry_hit_stop_duration: float = 0.095
+@export var hit_camera_trauma: float = 0.28
+@export var parry_camera_trauma: float = 0.42
+
 @export_category("Components")
 ## Reference to the entity's HealthComponent
 @export var health_component: HealthComponent
@@ -28,6 +37,9 @@ func take_hit(attack: AttackComponent) -> void:
 	if is_parrying and attack.can_be_parried:
 		parry_triggered.emit(attack)
 		attack.notify_parried(owner)
+		EffectManager.spawn_sparks(global_position, PARRY_SPARK_COLOR, 20)
+		EffectManager.shake_camera(parry_camera_trauma)
+		EffectManager.hit_stop(parry_hit_stop_duration)
 		return
 	
 	# Block damage if invincible
@@ -39,6 +51,9 @@ func take_hit(attack: AttackComponent) -> void:
 		health_component.take_damage(attack.damage)
 		EffectManager.spawn_damage_number(global_position, attack.damage)
 		hit_received.emit(attack)
+		EffectManager.spawn_sparks(global_position, HIT_SPARK_COLOR, 14)
+		EffectManager.shake_camera(hit_camera_trauma)
+		EffectManager.hit_stop(hit_stop_duration)
 		
 		# Apply Knockback
 		if can_receive_knockback and knockback_resistance < 1.0:

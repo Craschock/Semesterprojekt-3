@@ -271,18 +271,18 @@ max_health = 20
 position = Vector2(0, -4.4117656)
 shape = SubResource("CircleShape2D_shaue")
 
-[node name="Body" parent="." index="3" unique_id=748019568]
+[node name="Body" parent="." index="4" unique_id=748019568]
 position = Vector2(0, -3.6764698)
 scale = Vector2(0.9999996, 0.9999996)
 shape = SubResource("RectangleShape2D_shaue")
 
-[node name="AnimatedSprite2D" parent="." index="4" unique_id=1281959025]
+[node name="AnimatedSprite2D" parent="." index="5" unique_id=1281959025]
 position = Vector2(0, -8.2)
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_ex5am")
 animation = &"attack_string"
 
-[node name="StateMachine" parent="." index="5" unique_id=1551728817 node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" parent="." index="6" unique_id=1551728817 node_paths=PackedStringArray("initial_state")]
 initial_state = NodePath("SpiderTurretIdle")
 
 [node name="Hit" parent="StateMachine" index="0" unique_id=1304688525 node_paths=PackedStringArray("next_state")]
@@ -307,5 +307,7 @@ next_state = NodePath("../SpiderTurretIdle")
 position = Vector2(2.9411762, -2.9411757)
 scale = Vector2(0.9999999, 0.9999999)
 gizmo_extents = 5.0
+
+[node name="sounds" type="Node" parent="." index="8" unique_id=1581847872]
 
 [editable path="HitboxComponent"]

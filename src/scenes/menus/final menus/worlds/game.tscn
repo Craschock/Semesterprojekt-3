@@ -22,7 +22,8 @@
 [ext_resource type="PackedScene" uid="uid://bqlir6wc3k7f4" path="res://src/scenes/item prefabs/item_story/story_dungeon1/story_item_8.tscn" id="18_h8ths"]
 [ext_resource type="PackedScene" uid="uid://djyui1vkp6o6t" path="res://src/scenes/entities/Enemies/boss/boss_mole.tscn" id="18_hbboa"]
 [ext_resource type="AudioStream" uid="uid://1sprdw8wijsm" path="res://assets/sounds/music/mine_music/atmo/Atmo Mine(3).mp3" id="20_h8ths"]
-[ext_resource type="Script" uid="uid://c40lxsii00t8v" path="res://src/scenes/ui/huds/bossArrow.gd" id="21_tuqsm"]
+[ext_resource type="Script" uid="uid://c40lxsii00t8v" path="res://src/scenes/ui/huds/debug_ui/bossArrow.gd" id="21_tuqsm"]
+[ext_resource type="PackedScene" uid="uid://d35ep2qbr45af" path="res://src/scenes/base/camera/game_camera.tscn" id="24_ooqj2"]
 
 [sub_resource type="Resource" id="Resource_h8ths"]
 script = ExtResource("5_e85fw")
@@ -92,3 +93,5 @@ volume_db = -3.0
 autoplay = true
 max_distance = 9999.0
 bus = &"Music"
+
+[node name="GameCamera" parent="." unique_id=1362937335 instance=ExtResource("24_ooqj2")]

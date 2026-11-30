@@ -321,14 +321,14 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_f7jhf"]
+radius = 6.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_1lwnq"]
 radius = 367.64996
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1lwnq"]
 size = Vector2(27.941189, 13.235299)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_f7jhf"]
-radius = 6.0
 
 [node name="NakedMoleRatFrog" unique_id=961012920 instance=ExtResource("1_jwp4l")]
 scale = Vector2(0.68, 0.68)
@@ -338,12 +338,12 @@ position = Vector2(0, -7.352941)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_bvk2e")
 
-[node name="Body" parent="." index="3" unique_id=748019568]
+[node name="Body" parent="." index="4" unique_id=748019568]
 position = Vector2(-6.135769e-07, -6.617645)
 scale = Vector2(0.9999996, 0.9999996)
 shape = SubResource("RectangleShape2D_bvk2e")
 
-[node name="AnimatedSprite2D" parent="." index="4" unique_id=1281959025]
+[node name="AnimatedSprite2D" parent="." index="5" unique_id=1281959025]
 position = Vector2(0, -13.5)
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_jwp4l")
@@ -381,16 +381,32 @@ bite_followup_state = NodePath("../EnemyAttack")
 next_state = NodePath("../EnemyFrogChase")
 metadata/_custom_type_script = "uid://dylvm644pifio"
 
-[node name="EnemyAttack" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="6" unique_id=1751226237 node_paths=PackedStringArray("next_state", "attack_component", "attack_sfx")]
+[node name="EnemyAttack" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="6" unique_id=1751226237 node_paths=PackedStringArray("next_state", "attack_component", "sfx_enemy_attack")]
 script = ExtResource("9_u8kgu")
 animation_name = "attack_lick"
 next_state = NodePath("../EnemyFrogChase")
 attack_component = NodePath("../../WeaponPivot/lick")
-attack_sfx = NodePath("../../sounds/sfx_enemy_attack")
+sfx_enemy_attack = NodePath("../../sounds/sfx_enemy_attack")
 metadata/_custom_type_script = "uid://dpty4j8elextd"
 
 [node name="EnemyStunned" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="7" unique_id=894087829 node_paths=PackedStringArray("next_state")]
 next_state = NodePath("../EnemyFrogChase")
+
+[node name="TongueLine" type="Line2D" parent="." index="7" unique_id=1713320196]
+width = 5.0
+texture = ExtResource("13_kdegr")
+texture_mode = 2
+
+[node name="TongueTip" type="Area2D" parent="." index="8" unique_id=792429698]
+collision_layer = 128
+collision_mask = 17
+script = ExtResource("14_c04gb")
+damage = 0
+metadata/_custom_type_script = "uid://cadwp6h16hh8k"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TongueTip" index="0" unique_id=449459961]
+shape = SubResource("CircleShape2D_f7jhf")
+disabled = true
 
 [node name="DetectionComponent" parent="WeaponPivot" parent_id_path=PackedInt32Array(1288338269) index="0" unique_id=120105529]
 memory_duration = 6.7
@@ -416,23 +432,7 @@ disabled = true
 [node name="MouthPoint" type="Marker2D" parent="WeaponPivot" parent_id_path=PackedInt32Array(1288338269) index="2" unique_id=58024063]
 position = Vector2(8, -12)
 
-[node name="TongueLine" type="Line2D" parent="." index="7" unique_id=1713320196]
-width = 5.0
-texture = ExtResource("13_kdegr")
-texture_mode = 2
-
-[node name="TongueTip" type="Area2D" parent="." index="8" unique_id=792429698]
-collision_layer = 128
-collision_mask = 17
-script = ExtResource("14_c04gb")
-damage = 0
-metadata/_custom_type_script = "uid://cadwp6h16hh8k"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TongueTip" index="0" unique_id=449459961]
-shape = SubResource("CircleShape2D_f7jhf")
-disabled = true
-
-[node name="sounds" type="Node" parent="." index="9" unique_id=1468884642]
+[node name="sounds" type="Node" parent="." index="10" unique_id=1468884642]
 
 [node name="sfx_enemy_attack" type="AudioStreamPlayer2D" parent="sounds" index="0" unique_id=783621025]
 scale = Vector2(0.9999998, 0.9999998)

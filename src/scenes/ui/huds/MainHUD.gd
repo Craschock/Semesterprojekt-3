@@ -11,7 +11,6 @@ class_name MainHUD
 @onready var story_panel: Control = $StoryPanel
 
 @onready var BlackoutEffect: ColorRect = $BlackoutEffect
-@onready var healthBar: TextureProgressBar = $PlayerUI/HealthBar/HealthBarProgressBar
 
 # Story Stuff
 @onready var story_title_label: Label = $StoryPanel/TitleLabel
@@ -105,7 +104,7 @@ func fadeEffect(fade_in: bool) -> void:
 
 # Health bar
 func drawHealth(_current: int, _max: int) -> void:
-	healthBar.value = (float(_current) / float(_max)) * 100
+	player_ui.update_health(_current, _max)
 
 
 

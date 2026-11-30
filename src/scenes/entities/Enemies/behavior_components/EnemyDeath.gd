@@ -3,6 +3,8 @@ class_name EnemyDeath
 
 var enemy: BaseEnemy
 
+@export var sfx_enemy_death: AudioStreamPlayer2D
+
 @export_category("State Configuration")
 ## Name of Animation to be played from Animated Sprite 2D (String)
 @export var animation_name: String = "death"
@@ -15,15 +17,19 @@ func _ready() -> void:
 	enemy = owner
 
 func enter() -> void:
-	enemy.get_node("AnimatedSprite2D").play(animation_name)
+	enemy.sprite.play(animation_name)
 	
 	# Disable flying if flying enemy
-	if "is_flying_entity" in enemy and enemy.is_flying_entity:
-		enemy.is_flying_entity = false
+	if enemy.movement_type == BaseEnemy.MovementType.FLYING:
+		enemy.movement_type = BaseEnemy.MovementType.GROUND
 		enemy.apply_gravity = true
+	
+	# sound
+	if sfx_enemy_death:
+		sfx_enemy_death.play()
 
 func physics_update(delta: float) -> void:
 	enemy.velocity.x = move_toward(enemy.velocity.x, 0, friction * delta)
 	
-	if not enemy.get_node("AnimatedSprite2D").is_playing():
+	if not enemy.sprite.is_playing():
 		enemy.queue_free()
