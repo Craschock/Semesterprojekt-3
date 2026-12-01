@@ -2,6 +2,7 @@ extends Node
 class_name HitFlashComponent
 
 const BLINK_PARAM: String = "blink_intensity"
+const COLOR_PARAM: String = "blink_color"
 
 @export_category("References")
 ## The AnimatedSprite2D that should flash
@@ -13,7 +14,9 @@ const BLINK_PARAM: String = "blink_intensity"
 
 @export_category("Flash Settings")
 ## How long white flash takes to fade back to normal
-@export var flash_duration: float = 0.12
+@export var flash_duration: float = 0.18
+## Color of hit flash
+@export var flash_color: Color = Color.RED
 
 var _flash_material: ShaderMaterial = null
 var _active_tween: Tween = null
@@ -23,7 +26,9 @@ func _ready() -> void:
 		_flash_material = ShaderMaterial.new()
 		_flash_material.shader = flash_shader
 		target_sprite.material = _flash_material
-		
+		_flash_material.set_shader_parameter(COLOR_PARAM, flash_color)
+	
+	
 	if hitbox_component:
 		hitbox_component.hit_received.connect(_on_hit_received)
 
