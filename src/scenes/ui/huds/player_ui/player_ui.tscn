@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://c2vnqk3np1xas" path="res://src/scenes/ui/huds/player_ui/Health2.0.png" id="2_c3lwn"]
 [ext_resource type="Texture2D" uid="uid://cyersitr31gux" path="res://src/scenes/ui/huds/player_ui/HealtBar2.0.png" id="3_2qed6"]
 [ext_resource type="Texture2D" uid="uid://dssn1hshmdvhd" path="res://src/scenes/ui/huds/player_ui/Inv_Bg.png" id="4_c3lwn"]
-[ext_resource type="PackedScene" uid="uid://hi0oqc1o8nv2" path="res://src/scenes/ui/overlay/inventory/inventory_ui.tscn" id="5_0woa6"]
 
 [sub_resource type="Animation" id="Animation_cnojb"]
 length = 0.001
@@ -138,16 +137,3 @@ anchor_bottom = 0.15100001
 grow_horizontal = 2
 pivot_offset_ratio = Vector2(0.5, 0)
 texture = ExtResource("4_c3lwn")
-
-[node name="InventoryUI" parent="." unique_id=22996944 instance=ExtResource("5_0woa6")]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.416
-anchor_right = 0.58400005
-anchor_bottom = 0.13700001
-offset_left = 0.020019531
-offset_right = -0.020080566
-offset_bottom = 0.35999298
-grow_horizontal = 2
-
-[editable path="InventoryUI"]

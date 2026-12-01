@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name PlayerMovement
 
 @onready var health_component: HealthComponent = $HealthComponent
-@onready var inventory_component: InventoryComponent = $InventoryComponent
+#@onready var inventory_component: InventoryComponent = $InventoryComponent
 @onready var state_machine: StateMachine = $StateMachine
 @onready var squash_stretch_component = $SquashStretchComponent
 
@@ -133,11 +133,11 @@ func _on_health_changed(_current: int, _max: int) -> void:
 func _on_health_depleted() -> void:
 	state_machine.force_transition("death")
 
-func _unhandled_input(event: InputEvent) -> void:
-	# Existing inventory hotkeys
-	for i in range(ITEM_HOTKEY_OFFSET, 4):
-		if event.is_action_pressed("slot_" + str(i)):
-			inventory_component.toggle_slot(i - ITEM_HOTKEY_OFFSET)
+#func _unhandled_input(event: InputEvent) -> void:
+	## Existing inventory hotkeys
+	#for i in range(ITEM_HOTKEY_OFFSET, 4):
+		#if event.is_action_pressed("slot_" + str(i)):
+			#inventory_component.toggle_slot(i - ITEM_HOTKEY_OFFSET)
 
 
 

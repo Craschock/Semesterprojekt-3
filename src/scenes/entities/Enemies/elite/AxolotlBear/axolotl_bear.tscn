@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://577lsevqopyw" path="res://assets/sprites/entities/enemies/elite/enemy_e_axolotlBear_bubbles.png" id="2_5qadu"]
 [ext_resource type="Texture2D" uid="uid://cks8s1etit0li" path="res://assets/sprites/entities/enemies/elite/enemy_e_axolotlbear_death.png" id="2_56ayk"]
 [ext_resource type="Texture2D" uid="uid://ga3v8k3v12n4" path="res://assets/sprites/entities/enemies/elite/enemy_e_axolotlbear_hit.png" id="2_atyx1"]
-[ext_resource type="PackedScene" uid="uid://qdekhakrwp1w" path="res://src/scenes/item prefabs/item_pickup/fish.tscn" id="2_jic0s"]
 [ext_resource type="Texture2D" uid="uid://c52055p4s7l5x" path="res://assets/sprites/entities/enemies/elite/enemy_e_axolotlBear_run.png" id="2_tmeps"]
 [ext_resource type="Script" uid="uid://crxt81u8m6s2t" path="res://src/scenes/entities/Enemies/behavior_components/EnemyWalk.gd" id="6_2n81r"]
 [ext_resource type="Script" uid="uid://dsys1lxnete83" path="res://src/scenes/entities/Enemies/behavior_components/EnemyChase.gd" id="7_fbim3"]
@@ -510,9 +509,6 @@ scale = Vector2(0.6796323, 0.6796323)
 attack_cooldown = 5.0
 metadata/_edit_group_ = true
 
-[node name="LootDropComponent" parent="." index="0" unique_id=715616856]
-possible_drops = Array[PackedScene]([ExtResource("2_jic0s")])
-
 [node name="CollisionShape2D" parent="HitboxComponent" parent_id_path=PackedInt32Array(232939803) index="0" unique_id=1698255179]
 position = Vector2(0, -18.5)
 shape = SubResource("RectangleShape2D_2n81r")
@@ -528,10 +524,7 @@ sprite_frames = SubResource("SpriteFrames_xoqvr")
 animation = &"attack_bubbles"
 frame_progress = 0.37275013
 
-[node name="Hit" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="0" unique_id=1304688525 node_paths=PackedStringArray("next_state")]
-next_state = NodePath("../EnemyChase")
-
-[node name="EnemyIdle" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="1" unique_id=1319766842 node_paths=PackedStringArray("next_state", "chase_state")]
+[node name="EnemyIdle" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="0" unique_id=1319766842 node_paths=PackedStringArray("next_state", "chase_state")]
 next_state = NodePath("../EnemyWalk")
 chase_state = NodePath("../EnemyChase")
 
@@ -559,7 +552,7 @@ attack_duration = 2.167
 sfx_enemy_attack = NodePath("../../Sound/sfx_enemy_attack")
 metadata/_custom_type_script = "uid://dpty4j8elextd"
 
-[node name="EnemyStunned" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="6" unique_id=894087829 node_paths=PackedStringArray("next_state")]
+[node name="EnemyStunned" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="5" unique_id=894087829 node_paths=PackedStringArray("next_state")]
 next_state = NodePath("../EnemyChase")
 
 [node name="WeaponPivot" parent="." index="7" unique_id=1288338269]

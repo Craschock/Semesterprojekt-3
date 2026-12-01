@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://pnpqmi4np2b" path="res://src/scenes/components/health_component.tscn" id="2_22ku6"]
 [ext_resource type="PackedScene" uid="uid://bhjypj2tgq0md" path="res://src/scenes/components/hitbox_component.tscn" id="3_iohne"]
 [ext_resource type="Script" uid="uid://dik0xieka724p" path="res://src/scenes/entities/player/PlayerInteractor.gd" id="4_7cutu"]
-[ext_resource type="PackedScene" uid="uid://cb14ws6lv4t4k" path="res://src/scenes/components/inventory_component.tscn" id="4_sgjri"]
 [ext_resource type="PackedScene" uid="uid://dhirfpuogr2q8" path="res://src/scenes/components/state_machine.tscn" id="5_8ghov"]
 [ext_resource type="Script" uid="uid://cusb6an44ijlx" path="res://src/scenes/components/SquashStretchComponent.gd" id="6_hnug5"]
 [ext_resource type="Script" uid="uid://60iiuqamlxgb" path="res://src/scenes/entities/player/states/PlayerIdle.gd" id="6_lopw5"]
@@ -1126,8 +1125,6 @@ script = ExtResource("4_7cutu")
 [node name="Pickup Range" type="CollisionShape2D" parent="Interactor" unique_id=1594547229]
 position = Vector2(0, -9)
 shape = SubResource("CircleShape2D_sgjri")
-
-[node name="InventoryComponent" parent="." unique_id=969716048 instance=ExtResource("4_sgjri")]
 
 [node name="SquashStretchComponent" type="Node" parent="." unique_id=211990689 node_paths=PackedStringArray("target_sprite")]
 script = ExtResource("6_hnug5")

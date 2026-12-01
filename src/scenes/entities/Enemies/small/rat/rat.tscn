@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://c301qejfle2yq" path="res://src/scenes/entities/Enemies/base_enemy.tscn" id="1_n5j4j"]
 [ext_resource type="Texture2D" uid="uid://cojn5veho4yi8" path="res://assets/sprites/entities/enemies/small/enemy_s_rat_run.png" id="2_cl87m"]
-[ext_resource type="PackedScene" uid="uid://by4omnyc6c73y" path="res://src/scenes/item prefabs/item_pickup/salt.tscn" id="2_ig603"]
 [ext_resource type="Texture2D" uid="uid://d3ij8qcv2afxs" path="res://assets/sprites/entities/enemies/small/enemy_s_rat_hit.png" id="2_svtd1"]
 [ext_resource type="Texture2D" uid="uid://dl5p6jfrotawk" path="res://assets/sprites/entities/enemies/small/enemy_s_rat_death.png" id="2_wd0n8"]
 [ext_resource type="Script" uid="uid://crxt81u8m6s2t" path="res://src/scenes/entities/Enemies/behavior_components/EnemyWalk.gd" id="6_5v7a8"]
@@ -178,9 +177,6 @@ radius = 20.0
 scale = Vector2(0.67999995, 0.67999995)
 metadata/_edit_group_ = true
 
-[node name="LootDropComponent" parent="." index="0" unique_id=715616856]
-possible_drops = Array[PackedScene]([ExtResource("2_ig603")])
-
 [node name="HealthComponent" parent="." index="1" unique_id=1881424083]
 scale = Vector2(0.75, 0.75)
 max_health = 10
@@ -203,10 +199,7 @@ scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_cl87m")
 animation = &"hit"
 
-[node name="Hit" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="0" unique_id=1304688525 node_paths=PackedStringArray("next_state")]
-next_state = NodePath("../EnemyChase")
-
-[node name="EnemyIdle" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="1" unique_id=1319766842 node_paths=PackedStringArray("next_state", "chase_state")]
+[node name="EnemyIdle" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="0" unique_id=1319766842 node_paths=PackedStringArray("next_state", "chase_state")]
 next_state = NodePath("../EnemyWalk")
 chase_state = NodePath("../EnemyChase")
 
@@ -231,7 +224,7 @@ attack_component = NodePath("../../WeaponPivot/Bite")
 sfx_enemy_attack = NodePath("../../sounds/sfx_enemy_attack")
 metadata/_custom_type_script = "uid://dpty4j8elextd"
 
-[node name="EnemyStunned" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="6" unique_id=894087829 node_paths=PackedStringArray("next_state")]
+[node name="EnemyStunned" parent="StateMachine" parent_id_path=PackedInt32Array(1551728817) index="5" unique_id=894087829 node_paths=PackedStringArray("next_state")]
 next_state = NodePath("../EnemyChase")
 
 [node name="DetectionComponent" parent="WeaponPivot" parent_id_path=PackedInt32Array(1288338269) index="0" unique_id=120105529]
