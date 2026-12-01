@@ -9,7 +9,7 @@ func _ready() -> void:
 	player = owner
 
 func enter() -> void:
-	player.freeze()
+	player.allow_input(false)
 	
 	# Turn off the hitbox so dead bodies block attacks
 	player.get_node("HitboxComponent/CollisionShape2D").set_deferred("disabled", true)
@@ -22,6 +22,11 @@ func enter() -> void:
 	
 	# Reload the game after 5 seconds, change later
 	get_tree().create_timer(5).timeout.connect(reload_game)
+
+func physics_update(delta: float) -> void:
+	# Friction so player does not slide around on death
+	var weight: float = 1.0 - exp(-4 * delta)
+	player.velocity.x = lerp(player.velocity.x, 0.0, weight)
 
 func reload_game() -> void:
 	get_tree().reload_current_scene()
