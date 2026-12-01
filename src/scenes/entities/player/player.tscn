@@ -27,7 +27,6 @@
 [ext_resource type="Texture2D" uid="uid://c8e7jtqd3o43f" path="res://assets/sprites/entities/player/player_run.png" id="10_johpv"]
 [ext_resource type="Texture2D" uid="uid://cuiinucel1hlw" path="res://assets/sprites/test/Scratch.png" id="11_5u4ll"]
 [ext_resource type="Texture2D" uid="uid://v3n5l78xl1sb" path="res://assets/sprites/entities/player/player_digout.png" id="11_yjc7t"]
-[ext_resource type="Script" uid="uid://dhtvumcptsihl" path="res://src/scenes/entities/player/states/PlayerHit.gd" id="12_kcn1i"]
 [ext_resource type="Script" uid="uid://br02wb3mg1uj6" path="res://src/scenes/entities/player/states/PlayerDeath.gd" id="13_hd8kc"]
 [ext_resource type="Texture2D" uid="uid://1oyxjkkxe3j6" path="res://assets/sprites/entities/player/player_idle_claw.png" id="14_iaq0k"]
 [ext_resource type="Script" uid="uid://dve2sqb3uk5fk" path="res://src/scenes/entities/player/states/PlayerJumpCharge.gd" id="14_ims5k"]
@@ -1150,7 +1149,7 @@ shape = SubResource("CapsuleShape2D_jasd0")
 position = Vector2(0, -10)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_084ju")
-animation = &"attack_scratch_claw"
+animation = &"attack_scratch"
 
 [node name="StateMachine" parent="." unique_id=1551728817 node_paths=PackedStringArray("initial_state") instance=ExtResource("5_8ghov")]
 initial_state = NodePath("Idle")
@@ -1167,9 +1166,6 @@ script = ExtResource("14_ims5k")
 
 [node name="Jump" type="Node" parent="StateMachine" unique_id=653964851]
 script = ExtResource("8_20qlv")
-
-[node name="Hit" type="Node" parent="StateMachine" unique_id=242835789]
-script = ExtResource("12_kcn1i")
 
 [node name="Death" type="Node" parent="StateMachine" unique_id=301635867 node_paths=PackedStringArray("sfx_player_death")]
 script = ExtResource("13_hd8kc")

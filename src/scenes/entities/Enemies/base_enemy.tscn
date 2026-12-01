@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://pnpqmi4np2b" path="res://src/scenes/components/health_component.tscn" id="1_qnakn"]
 [ext_resource type="PackedScene" uid="uid://bhjypj2tgq0md" path="res://src/scenes/components/hitbox_component.tscn" id="2_4qdbe"]
 [ext_resource type="PackedScene" uid="uid://dhirfpuogr2q8" path="res://src/scenes/components/state_machine.tscn" id="4_ikqgl"]
-[ext_resource type="Script" uid="uid://b4wfr5jd3n4dn" path="res://src/scenes/entities/Enemies/EnemyHit.gd" id="5_jg6wm"]
 [ext_resource type="Script" uid="uid://b1llifetbvfpl" path="res://src/scenes/entities/Enemies/behavior_components/EnemyIdle.gd" id="6_bv0u3"]
 [ext_resource type="PackedScene" uid="uid://b17p735ram0ly" path="res://src/scenes/components/detection_component.tscn" id="6_cqa0d"]
 [ext_resource type="Shader" uid="uid://bgmkon5of4dvw" path="res://src/scenes/shaders/hit_flash.gdshader" id="6_dgku1"]
@@ -42,9 +41,6 @@ metadata/_custom_type_script = "uid://c5nu0owjxtwwq"
 
 [node name="StateMachine" parent="." unique_id=1551728817 node_paths=PackedStringArray("initial_state") instance=ExtResource("4_ikqgl")]
 initial_state = NodePath("EnemyIdle")
-
-[node name="Hit" type="Node" parent="StateMachine" unique_id=1304688525]
-script = ExtResource("5_jg6wm")
 
 [node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=1319766842]
 script = ExtResource("6_bv0u3")
