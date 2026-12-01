@@ -129,7 +129,6 @@ func _physics_process(delta: float) -> void:
 func _on_health_changed(_current: int, _max: int) -> void:
 	if is_pulled:
 		return
-	state_machine.force_transition("hit")
 
 func _on_health_depleted() -> void:
 	state_machine.force_transition("death")
@@ -283,6 +282,7 @@ func get_dig_out_target(max_upwards_scan: int = 5) -> Vector2:
 			
 	return INVALID_POS
 
+# Frog tongue
 func start_pull(target: Node2D, pull_speed: float, stop_distance: float, max_duration: float) -> void:
 	var pull_state = state_machine.states.get("pulled") as PlayerPulled
 	if pull_state:

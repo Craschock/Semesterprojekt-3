@@ -18,10 +18,6 @@ const MIN_STEP_VELOCITY_X: float = 1.0
 @export_category("Combat Settings")
 ## Cooldown in seconds between enemy attacks
 @export var attack_cooldown: float = 2.0
-## If true, taking damage forces the enemy into its "Hit" state
-@export var can_be_staggered: bool = true
-## Name of the Hit state node in the StateMachine
-@export var hit_state_name: String = "hit"
 ## Name of the Death state node in the StateMachine
 @export var death_state_name: String = "enemydeath"
 ## If true, getting parried puts this enemy into its Stunned state
@@ -125,8 +121,6 @@ func _on_health_changed(_current: int, _max: int) -> void:
 	# Do not break out of stun early when player hits enemy
 	if state_machine.current_state is EnemyStunned:
 		return
-	if can_be_staggered:
-		state_machine.force_transition(hit_state_name)
 
 func on_attack_parried(_attack: AttackComponent) -> void:
 	if is_dead or not can_be_stunned:
