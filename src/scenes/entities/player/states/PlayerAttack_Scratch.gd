@@ -2,6 +2,15 @@ extends State
 class_name PlayerAttack_Scratch
 
 var player: PlayerMovement
+
+# Animations
+const SPRITE_ATTACK_SCRATCH_CLAW: String = "attack_scratch_claw"
+const SPRITE_ATTACK_SCRATCH: String = "attack_scratch"
+
+# Transition  States
+@onready var state_idle: State = %Idle
+
+@export_category("Sounds")
 #Izzy here: made player_attack a variable
 @export var sfx_player_attack: AudioStreamPlayer2D
 
@@ -18,10 +27,12 @@ func enter() -> void:
 	
 	# Play animations
 	if player.unlocked_digging:
-		player.get_node("AnimatedSprite2D").play("attack_scratch_claw")
+		player.sprite_2d.play(SPRITE_ATTACK_SCRATCH_CLAW)
 	else:
-		player.get_node("AnimatedSprite2D").play("attack_scratch")
-	player.get_node("AnimationPlayer").play("scratch")
+		player.sprite_2d.play(SPRITE_ATTACK_SCRATCH)
+	
+	# TODO: external attack
+	# player.get_node("AnimationPlayer").play("scratch")
 
 
 func exit() -> void:
@@ -32,5 +43,6 @@ func exit() -> void:
 
 func physics_update(_delta: float) -> void:
 	# Wait for AnimationPlayer
-	if not player.get_node("AnimatedSprite2D").is_playing():
-		transitioned.emit(self, "idle")
+	if not player.sprite_2d.is_playing():
+		transitioned.emit(self, state_idle)
+		return

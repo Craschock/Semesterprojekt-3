@@ -31,7 +31,6 @@
 [ext_resource type="Script" uid="uid://dve2sqb3uk5fk" path="res://src/scenes/entities/player/states/PlayerJumpCharge.gd" id="14_ims5k"]
 [ext_resource type="Texture2D" uid="uid://bqslhp6hyu2qw" path="res://assets/sprites/entities/player/player_run_claw.png" id="18_8vaqm"]
 [ext_resource type="Script" uid="uid://bho7ii4d1uesh" path="res://src/scenes/entities/player/states/PlayerAction.gd" id="18_twcrf"]
-[ext_resource type="Script" uid="uid://8y7lon3xrh43" path="res://src/scenes/entities/player/states/PlayerItemConsume.gd" id="19_johpv"]
 [ext_resource type="Script" uid="uid://i71bwmpomdpw" path="res://src/scenes/entities/player/states/PlayerBlock.gd" id="23_gf154"]
 [ext_resource type="Script" uid="uid://dms1d6q4avt00" path="res://src/scenes/entities/player/states/PlayerDigIn.gd" id="25_fv6hk"]
 [ext_resource type="AudioStream" uid="uid://c5oup8hdmb7qy" path="res://assets/sounds/entity_sound/player_sounds/player_run_sound.mp3" id="26_aomop"]
@@ -1106,8 +1105,10 @@ max_fall_velocity = 300.0
 max_jump_velocity = -400.0
 
 [node name="HealthComponent" parent="." unique_id=1881424083 instance=ExtResource("2_22ku6")]
+unique_name_in_owner = true
 
 [node name="HitboxComponent" parent="." unique_id=232939803 node_paths=PackedStringArray("health_component") instance=ExtResource("3_iohne")]
+unique_name_in_owner = true
 collision_layer = 16
 collision_mask = 0
 health_component = NodePath("../HealthComponent")
@@ -1127,11 +1128,13 @@ position = Vector2(0, -9)
 shape = SubResource("CircleShape2D_sgjri")
 
 [node name="SquashStretchComponent" type="Node" parent="." unique_id=211990689 node_paths=PackedStringArray("target_sprite")]
+unique_name_in_owner = true
 script = ExtResource("6_hnug5")
 target_sprite = NodePath("../AnimatedSprite2D")
 metadata/_custom_type_script = "uid://cusb6an44ijlx"
 
 [node name="HitFlashComponent" type="Node" parent="." unique_id=464118201 node_paths=PackedStringArray("target_sprite", "hitbox_component")]
+unique_name_in_owner = true
 script = ExtResource("7_dypvt")
 target_sprite = NodePath("../AnimatedSprite2D")
 hitbox_component = NodePath("../HitboxComponent")
@@ -1152,50 +1155,54 @@ animation = &"attack_scratch"
 initial_state = NodePath("Idle")
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=1967148122]
+unique_name_in_owner = true
 script = ExtResource("6_lopw5")
 
 [node name="Run" type="Node" parent="StateMachine" unique_id=2014207401 node_paths=PackedStringArray("sfx_player_run")]
+unique_name_in_owner = true
 script = ExtResource("7_20qlv")
 sfx_player_run = NodePath("../../sfx_player_run")
 
 [node name="JumpCharge" type="Node" parent="StateMachine" unique_id=444927160]
+unique_name_in_owner = true
 script = ExtResource("14_ims5k")
 
 [node name="Jump" type="Node" parent="StateMachine" unique_id=653964851]
+unique_name_in_owner = true
 script = ExtResource("8_20qlv")
 
 [node name="Death" type="Node" parent="StateMachine" unique_id=301635867 node_paths=PackedStringArray("sfx_player_death")]
+unique_name_in_owner = true
 script = ExtResource("13_hd8kc")
 sfx_player_death = NodePath("../../sfx_player_death")
 
 [node name="Action" type="Node" parent="StateMachine" unique_id=1836115425]
+unique_name_in_owner = true
 script = ExtResource("18_twcrf")
 
-[node name="Attack_Scratch" type="Node" parent="StateMachine" unique_id=622868855 node_paths=PackedStringArray("sfx_player_attack")]
+[node name="Attack_Scratch" type="Node" parent="StateMachine/Action" unique_id=622868855 node_paths=PackedStringArray("sfx_player_attack")]
+unique_name_in_owner = true
 script = ExtResource("9_084ju")
-sfx_player_attack = NodePath("../../sfx_player_attack")
+sfx_player_attack = NodePath("../../../sfx_player_attack")
 
 [node name="Block" type="Node" parent="StateMachine" unique_id=998086391]
+unique_name_in_owner = true
 script = ExtResource("23_gf154")
 
 [node name="Pulled" type="Node" parent="StateMachine" unique_id=217701898]
+unique_name_in_owner = true
 script = ExtResource("30_aofh7")
 
-[node name="Item_Consume" type="Node" parent="StateMachine" unique_id=1060968053 node_paths=PackedStringArray("sfx_player_consume")]
-script = ExtResource("19_johpv")
-sfx_player_consume = NodePath("../../sfx_player_consume")
-
-[node name="Item_Attack" type="Node" parent="StateMachine" unique_id=707131879]
-
-[node name="Item_Throw" type="Node" parent="StateMachine" unique_id=1295536]
-
 [node name="Dig_In" type="Node" parent="StateMachine" unique_id=1649947196]
+unique_name_in_owner = true
 script = ExtResource("25_fv6hk")
 
 [node name="Dig_Move" type="Node" parent="StateMachine" unique_id=625120141]
+unique_name_in_owner = true
 script = ExtResource("26_d6yep")
 
 [node name="Dig_Out" type="Node" parent="StateMachine" unique_id=1102965229]
+unique_name_in_owner = true
 script = ExtResource("27_i38os")
 
 [node name="WeaponPivot" type="Node2D" parent="." unique_id=1861687888]

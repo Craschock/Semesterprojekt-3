@@ -2,6 +2,10 @@ extends State
 class_name PlayerDeath
 
 var player: PlayerMovement
+
+const SPRITE_DEATH: String = "death"
+
+@export_category("Sound")
 #Izzy here: making player_death a variable
 @export var sfx_player_death: AudioStreamPlayer2D
 
@@ -12,9 +16,9 @@ func enter() -> void:
 	player.allow_input(false)
 	
 	# Turn off the hitbox so dead bodies block attacks
-	player.get_node("HitboxComponent/CollisionShape2D").set_deferred("disabled", true)
+	player.hitbox_component.set_deferred("disabled", true)
 	
-	player.get_node("AnimatedSprite2D").play("death")
+	player.sprite_2d.play(SPRITE_DEATH)
 	
 	# sound
 	if sfx_player_death:

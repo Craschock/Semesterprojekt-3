@@ -2,7 +2,7 @@ extends Node
 class_name State
 
 # Signals to tell StateMachine to switch to another state
-signal transitioned(state: State, new_state_name: String)
+signal transitioned(state: State, new_state_name: State)
 
 func enter() -> void:
 	pass

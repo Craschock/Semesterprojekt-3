@@ -6,9 +6,12 @@ const STUCK_RELEASE_TIME: float = 0.25
 
 var player: PlayerMovement
 
-@export_category("State Configuration")
+@export_category("Sprite")
 ## Animation played while being reeled in
-@export var animation_name: String = "hit"
+# @export var animation_name: String = "hit"
+
+# Transition States
+@onready var state_idle: State = %Idle
 
 var pull_target: Node2D = null
 var pull_speed: float = 220.0
@@ -30,9 +33,7 @@ func enter() -> void:
 	player.is_pulled = true
 	player.allow_input(false)
 	
-	var sprite: AnimatedSprite2D = player.get_node_or_null("AnimatedSprite2D")
-	if sprite:
-		sprite.play(animation_name)
+	#player.sprite_2d.play(animation_name)
 
 func exit() -> void:
 	player.is_pulled = false
@@ -44,14 +45,14 @@ func physics_update(delta: float) -> void:
 	max_duration_timer -= delta
 	
 	if pull_target == null or not is_instance_valid(pull_target) or max_duration_timer <= 0.0:
-		transitioned.emit(self, "idle")
+		transitioned.emit(self, state_idle)
 		return
 		
 	var to_target: Vector2 = pull_target.global_position - player.global_position
 	var dist: float = to_target.length()
 	
 	if dist <= stop_distance:
-		transitioned.emit(self, "idle")
+		transitioned.emit(self, state_idle)
 		return
 		
 	var dir: Vector2 = to_target.normalized()
@@ -64,6 +65,7 @@ func physics_update(delta: float) -> void:
 	if player.get_real_velocity().length() < MIN_PROGRESS_SPEED:
 		stuck_timer += delta
 		if stuck_timer >= STUCK_RELEASE_TIME:
-			transitioned.emit(self, "idle")
+			transitioned.emit(self, state_idle)
+			return
 	else:
 		stuck_timer = 0.0

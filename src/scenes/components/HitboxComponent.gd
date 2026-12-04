@@ -80,3 +80,11 @@ func _handle_knockback(source_pos: Vector2, force: float) -> void:
 		if dir_x == 0.0:
 			dir_x = 1.0
 		owner.velocity = Vector2(dir_x * force, -force * grounded_upward_pop_ratio)
+
+# fix i think?
+func set_active(is_active: bool) -> void:
+	set_deferred("monitoring", is_active)
+	set_deferred("monitorable", is_active)
+	for child in get_children():
+		if child is CollisionShape2D or child is CollisionPolygon2D:
+			child.set_deferred("disabled", not is_active)

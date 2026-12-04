@@ -4,6 +4,19 @@ class_name PlayerJump
 var player: PlayerMovement
 var is_landing: bool = false
 
+# Animation names
+const SPRITE_JUMP_LANDING: String = "jump_landing"
+const SPRITE_JUMP_UP: String = "jump_up"
+const SPRITE_JUMP_DOWN: String = "jump_down"
+const SPRITE_RUN: String = "run"
+
+# Transition States
+@onready var state_run: PlayerRun = %Run
+@onready var state_idle: PlayerIdle = %Idle
+@onready var state_action: PlayerAction = %Action
+@onready var state_block: PlayerBlock = %Block
+
+
 func _ready() -> void:
 	player = owner
 
@@ -19,16 +32,16 @@ func enter() -> void:
 	player.consume_jump()
 
 func physics_update(delta: float) -> void:
-	var sprite = player.get_node("AnimatedSprite2D")
 	var direction := Input.get_axis("move_left", "move_right")
 	
 	# What happens after landing
 	if is_landing:
 		if direction != 0:
-			transitioned.emit(self, "run")
-		elif not sprite.is_playing() or sprite.animation != "jump_landing":
-			transitioned.emit(self, "idle")
-		return
+			transitioned.emit(self, state_run)
+			return
+		elif not player.sprite_2d.is_playing() or player.sprite_2d.animation != SPRITE_JUMP_LANDING:
+			transitioned.emit(self, state_idle)
+			return
 	
 	# Wall jump and double jump
 	if Input.is_action_just_pressed("jump"):
@@ -63,22 +76,25 @@ func physics_update(delta: float) -> void:
 	# TODO: Refactor into player.update_facing
 	# velocity.y is negative when goiong up, and positive when falling
 	if player.velocity.y < 0:
-		sprite.play("jump_up")
+		player.sprite_2d.play(SPRITE_JUMP_UP)
 	else:
-		sprite.play("jump_down")
+		player.sprite_2d.play(SPRITE_JUMP_DOWN)
 		
 	# Trigger landing if velocity.y >= 0 and touched the floor
 	if player.is_on_floor() and player.velocity.y >= 0:
 		is_landing = true
 		player.squash_stretch_component.play_land()
 		player.velocity.x = 0
-		sprite.play("jump_landing")
+		player.sprite_2d.play(SPRITE_JUMP_LANDING)
 	
 	# Attack Transition
 	if player.action_input_buffer_timer > 0.0:
 		player.action_input_buffer_timer = 0.0
-		transitioned.emit(self, "action")
+		transitioned.emit(self, state_action)
+		return
 	
+	# Block Transition
 	if player.is_on_floor() and player.block_input_buffer_timer > 0.0:
 		player.block_input_buffer_timer = 0.0
-		transitioned.emit(self, "block")
+		transitioned.emit(self, state_block)
+		return

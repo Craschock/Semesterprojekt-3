@@ -1,10 +1,23 @@
 extends CharacterBody2D
 class_name PlayerMovement
 
-@onready var health_component: HealthComponent = $HealthComponent
+
 #@onready var inventory_component: InventoryComponent = $InventoryComponent
+
+# Components
+@onready var health_component: HealthComponent = %HealthComponent
+@onready var hitbox_component: HitboxComponent = %HitboxComponent
+@onready var sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var state_machine: StateMachine = $StateMachine
-@onready var squash_stretch_component = $SquashStretchComponent
+@onready var squash_stretch_component: SquashStretchComponent = %SquashStretchComponent
+@onready var hit_flash_component: HitFlashComponent = %HitFlashComponent
+
+
+# Relevant states to switch from HUB
+@onready var state_death: State = %Death
+@onready var state_idle: State = %Idle
+@onready var state_pulled: State = %Pulled
+
 
 # Movement 
 @export_category("Movement")
@@ -131,7 +144,7 @@ func _on_health_changed(_current: int, _max: int) -> void:
 		return
 
 func _on_health_depleted() -> void:
-	state_machine.force_transition("death")
+	state_machine.force_transition(state_death)
 
 #func _unhandled_input(event: InputEvent) -> void:
 	## Existing inventory hotkeys
@@ -284,11 +297,9 @@ func get_dig_out_target(max_upwards_scan: int = 5) -> Vector2:
 
 # Frog tongue
 func start_pull(target: Node2D, pull_speed: float, stop_distance: float, max_duration: float) -> void:
-	var pull_state = state_machine.states.get("pulled") as PlayerPulled
-	if pull_state:
-		pull_state.setup_pull(target, pull_speed, stop_distance, max_duration)
-		state_machine.force_transition("pulled")
+	state_pulled.setup_pull(target, pull_speed, stop_distance, max_duration)
+	state_machine.force_transition(state_pulled)
 
 func stop_pull() -> void:
 	if is_pulled and state_machine.current_state is PlayerPulled:
-		state_machine.force_transition("idle")
+		state_machine.force_transition(state_idle)

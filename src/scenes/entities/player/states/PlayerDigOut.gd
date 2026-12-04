@@ -3,9 +3,11 @@ class_name PlayerDigOut
 
 var player: PlayerMovement
 
-@export_category("State Configuration")
-## Name of Animation to be played from Animated Sprite 2D (String)
-@export var animation_name: String = "dig_out"
+# Animation names
+const SPRITE_DIG_OUT: String = "dig_out"
+
+# Transition states
+@onready var state_idle: PlayerIdle = %Idle
 
 func _ready() -> void:
 	player = owner
@@ -13,14 +15,15 @@ func _ready() -> void:
 func enter() -> void:
 	player.freeze()
 	player.global_position = player.dig_target_position
-	player.get_node("AnimatedSprite2D").play(animation_name)
+	player.sprite_2d.play(SPRITE_DIG_OUT)
 
 func exit() -> void:
-	player.get_node("HitboxComponent").is_invincible = false
+	player.hitbox_component.is_invincible = false
 	player.velocity.y = 0
 	player.apply_gravity = true
 	player.unfreeze()
 
 func physics_update(_delta: float) -> void:
-	if not player.get_node("AnimatedSprite2D").is_playing():
-		transitioned.emit(self, "idle")
+	if not player.sprite_2d.is_playing():
+		transitioned.emit(self, state_idle)
+		return
